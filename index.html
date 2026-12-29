@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التحرش في مكان العمل — حالات وقرار</title>
+<style>
+  :root{
+    --bg:#fdf6f6; --card:#fff; --ink:#1f1216; --muted:#6b7280;
+    --accent:#9f1239; --accent-soft:#ffe4e6; --ok:#047857; --ok-bg:#d1fae5;
+    --warn:#b45309; --warn-bg:#fef3c7; --bad:#b91c1c; --bad-bg:#fee2e2; --line:#f1e4e6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.75;
+    font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Dubai",Arial,sans-serif}
+  .wrap{max-width:840px;margin:0 auto;padding:0 16px}
+  header{background:linear-gradient(135deg,#4c0519,#9f1239);color:#fff;padding:24px 0 28px}
+  header .badge{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);
+    font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:999px;margin-bottom:10px}
+  header h1{margin:0 0 6px;font-size:1.45rem}
+  header p{margin:0;color:#fecdd3;font-size:.95rem}
+  main{padding:20px 0 60px}
+  .top{display:flex;justify-content:space-between;align-items:center;font-size:.9rem;color:var(--muted);margin-bottom:12px}
+  .top b{color:var(--ink);font-size:1.05rem}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;
+    box-shadow:0 2px 10px rgba(159,18,57,.05)}
+  .case-no{font-size:.8rem;font-weight:700;color:var(--accent);background:var(--accent-soft);
+    display:inline-block;padding:2px 10px;border-radius:999px;margin-bottom:10px}
+  .case-text{font-size:1.05rem;margin:0 0 16px}
+  .opts{display:grid;gap:10px}
+  .opt{
+    text-align:right;font:inherit;background:#fff;border:1.5px solid #fecdd3;border-radius:14px;
+    padding:13px 16px;cursor:pointer;transition:.15s;
+  }
+  .opt:hover{border-color:var(--accent);background:#fff1f2}
+  .opt:focus-visible{outline:3px solid #fb7185;outline-offset:2px}
+  .verdict{margin-top:16px;border-radius:14px;padding:16px;display:none;font-size:.95rem}
+  .verdict.show{display:block}
+  .verdict.ok{background:var(--ok-bg);color:#064e3b}
+  .verdict.mid{background:var(--warn-bg);color:#78350f}
+  .verdict.bad{background:var(--bad-bg);color:#7f1d1d}
+  .verdict strong{display:block;margin-bottom:4px}
+  .verdict .path{margin-top:10px;padding-top:10px;border-top:1px dashed rgba(0,0,0,.12);font-size:.9rem}
+  .verdict .next{margin-top:12px;background:#1f1216;color:#fff;border:0;border-radius:12px;
+    padding:10px 20px;font:inherit;font-weight:700;cursor:pointer}
+  .final{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;display:none}
+  .final.show{display:block}
+  .final h2{margin:0 0 8px;font-size:1.1rem}
+  .final ul{margin:10px 0 0;padding-inline-start:20px;font-size:.94rem;color:#374151}
+  .restart{margin-top:14px;background:var(--accent);color:#fff;border:0;border-radius:12px;
+    padding:11px 22px;font:inherit;font-weight:700;cursor:pointer}
+  footer{text-align:center;color:#9ca3af;font-size:.82rem;padding:0 16px 30px}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <span class="badge">حالات وقرار · ٨ دقايق</span>
+    <h1>سلوك في مكان العمل: مقبول ولا يحتاج تصعيد؟</h1>
+    <p>٧ حالات واقعية. صنّف كل حالة، وهتعرف بعدها هل تحتاج تصعيد وإيه خطوات الإبلاغ.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="top">
+    <span>الحالة: <b id="caseNo">1</b> / 7</span>
+    <span>قرارات صح: <b id="score">0</b></span>
+  </div>
+
+  <section class="card" id="card">
+    <span class="case-no" id="tag">الحالة ١</span>
+    <p class="case-text" id="caseText"></p>
+    <div class="opts" id="opts"></div>
+    <div class="verdict" id="verdict">
+      <strong id="vTitle"></strong><span id="vWhy"></span>
+      <div class="path" id="vPath"></div>
+      <button class="next" id="next" type="button">الحالة اللي بعدها →</button>
+    </div>
+  </section>
+
+  <section class="final" id="final">
+    <h2 id="finalTitle"></h2>
+    <p id="finalText" style="margin:0"></p>
+    <ul>
+      <li>المدير المباشر، أو الموارد البشرية، أو قناة الشكاوى الرسمية — أي واحدة منهم مقبولة كبداية.</li>
+      <li>وثّق التاريخ والوقت واللي اتقال، واحتفظ بالرسائل.</li>
+      <li>الانتقام بعد الشكوى مخالفة مستقلة، ويتبلّغ عنها بشكل منفصل.</li>
+    </ul>
+    <button class="restart" id="restart" type="button">إعادة من الأول</button>
+  </section>
+</main>
+
+<footer>موديول تدريبي من إعداد فاطمة عبد الفتاح · يعمل بدون إنترنت</footer>
+
+<script>
+(function(){
+  var CASES = [
+    {
+      text:"زميل بيعلّق كل يوم على شكل لبس زميلة قدام الفريق، ويقول «ده مجرد هزار».",
+      opts:[
+        {label:"سلوك مقبول", ok:false, why:"التكرار وربط التعليق بالشكل الشخصي بيخليه تحرش، والنية مش هي المعيار — الأثر هو المعيار."},
+        {label:"غير مقبول ويوقف", ok:true, why:"صح. التعليق المتكرر على المظهر جوه بيئة العمل سلوك غير مقبول، وطلب الوقوف منه مسؤولية المدير."},
+        {label:"يحتاج تصعيد فوري", ok:false, why:"البداية الصح توقف السلوك وتوثيقه؛ التصعيد الفوري بيكون لو السلوك كمّل أو زاد."}
+      ],
+      path:"لو كمّل بعد التنبيه: شكوى رسمية للموارد البشرية مع توثيق التواريخ."
+    },
+    {
+      text:"مدير بيطلب من موظفة تخرج معاه «عشاء عمل» خاص بعد ساعات العمل أكتر من مرة، وبيلمّح إن ده هيأثر على تقييمها.",
+      opts:[
+        {label:"سلوك مقبول", ok:false, why:"ربط طلب شخصي بتقييم العمل هو استغلال سلطة، وده تحرش بغض النظر عن طريقة الكلام."},
+        {label:"غير مقبول ويوقف", ok:false, why:"مش كفاية يوقف. ده يحتاج تصعيد فوري لأنه استغلال سلطة وتهديد غير مباشر."},
+        {label:"يحتاج تصعيد فوري", ok:true, why:"صح. استغلال السلطة وربط الطلب الشخصي بالتقييم حالة تصعيد فوري للموارد البشرية أو الإدارة الأعلى."}
+      ],
+      path:"شكوى مكتوبة للموارد البشرية أو الإدارة الأعلى، مع توثيق الطلبات والتلميحات."
+    },
+    {
+      text:"زميل بيبعت رسائل فيها نكت عن الدين والجنسية في جروب الفريق، وناس بتضحك.",
+      opts:[
+        {label:"سلوك مقبول لأنه هزار جماعي", ok:false, why:"ضحك بعض الناس مش موافقة من كل الفريق. النكت عن الدين والجنسية بتخلق بيئة عدائية."},
+        {label:"غير مقبول ويوقف", ok:true, why:"صح. لازم يوقف فورًا، ومش شرط حد يشتكي عشان المدير يتصرف."},
+        {label:"يحتاج تصعيد فوري", ok:false, why:"التوقف والتنبيه أولًا، والتصعيد لو كمّل أو لو حد من الفريق اتضرر."}
+      ],
+      path:"تنبيه واضح في الجروب + سياسة مكتوبة لاستخدام جروبات العمل."
+    },
+    {
+      text:"موظف بيطلب من زميلة إنها «تبعتله صورها» على الواتساب الشخصي بعد رفضها مرتين.",
+      opts:[
+        {label:"سلوك مقبول لو برّه وقت الشغل", ok:false, why:"الرفض مرتين واضح، والإصرار بعده مضايقة. مكان الشغل بيحدد العلاقة مش العكس."},
+        {label:"غير مقبول ويوقف", ok:false, why:"مش كفاية. الإصرار بعد رفض صريح يحتاج تصعيد وتوثيق."},
+        {label:"يحتاج تصعيد فوري", ok:true, why:"صح. إصرار بعد رفض = تحرش، ولازم يتبلّغ عنه فورًا مع حفظ الرسائل كدليل."}
+      ],
+      path:"حفظ الرسائل، شكوى للموارد البشرية، وطلب صريح بعدم التواصل الشخصي."
+    },
+    {
+      text:"مدير بيسأل موظف عن حالته الصحية بالتفصيل قدام الفريق بعد إجازة مرضية.",
+      opts:[
+        {label:"سلوك مقبول لأنه بيسأل عن صحته", ok:false, why:"السؤال قدام الفريق عن التفاصيل الصحية انتهاك للخصوصية، حتى لو النية طيبة."},
+        {label:"غير مقبول ويوقف", ok:true, why:"صح. الصح إن المدير يسأل بشكل خاص وبالحد الأدنى اللي محتاجه الشغل."},
+        {label:"يحتاج تصعيد فوري", ok:false, why:"تنبيه وتصحيح سلوك كفاية في المرة الأولى، والتصعيد لو اتكرر."}
+      ],
+      path:"طلب من المدير إن النقاش يبقى خاص وبالحد الأدنى من المعلومات."
+    },
+    {
+      text:"زميل بيلمس كتف زميلته باستمرار وهو بيتكلم معاها، وهي بتتحرك بعيد كل مرة.",
+      opts:[
+        {label:"سلوك مقبول لأنه لمس بسيط", ok:false, why:"إنها بتتحرك بعيد كل مرة ده رفض غير مباشر واضح. اللمس غير المرغوب تحرش."},
+        {label:"غير مقبول ويوقف", ok:true, why:"صح. لازم يوقف فورًا، ومحدش محتاج يشرح إنه مش مرتاح."},
+        {label:"يحتاج تصعيد فوري", ok:false, why:"الوقف الفوري أولًا. لو كمّل بعد التنبيه، يتحوّل لشكوى رسمية."}
+      ],
+      path:"تنبيه مباشر + إبلاغ المدير، وتسجيل الواقعة لو اتكررت."
+    },
+    {
+      text:"موظف قدّم شكوى تحرش، وبعدها مديره بدأ يخصمه من الاجتماعات ويقلل مهامه.",
+      opts:[
+        {label:"سلوك مقبول لأنه تصرف إداري", ok:false, why:"تغيير المعاملة بعد الشكوى هو انتقام، وده مخالفة مستقلة بذاتها."},
+        {label:"غير مقبول ويوقف", ok:false, why:"مش كفاية — لازم تصعيد فوري، لأن الانتقام بعد الشكوى جريمة إدارية وقانونية."},
+        {label:"يحتاج تصعيد فوري", ok:true, why:"صح. الانتقام بعد الشكوى بيتبلّغ عنه فورًا وبشكل منفصل عن الشكوى الأصلية."}
+      ],
+      path:"شكوى انتقام للموارد البشرية أو الإدارة الأعلى، مع توثيق التغيير في المعاملة قبل وبعد الشكوى."
+    }
+  ];
+
+  var idx = 0, score = 0, answered = 0;
+
+  var caseText = document.getElementById("caseText");
+  var tag = document.getElementById("tag");
+  var caseNo = document.getElementById("caseNo");
+  var optsEl = document.getElementById("opts");
+  var verdict = document.getElementById("verdict");
+  var vTitle = document.getElementById("vTitle");
+  var vWhy = document.getElementById("vWhy");
+  var vPath = document.getElementById("vPath");
+  var nextBtn = document.getElementById("next");
+  var scoreEl = document.getElementById("score");
+  var finalEl = document.getElementById("final");
+  var finalTitle = document.getElementById("finalTitle");
+  var finalText = document.getElementById("finalText");
+
+  function render(){
+    var c = CASES[idx];
+    verdict.className = "verdict";
+    tag.textContent = "الحالة " + (idx + 1);
+    caseNo.textContent = idx + 1;
+    caseText.textContent = c.text;
+    optsEl.innerHTML = "";
+    c.opts.forEach(function(o){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "opt";
+      b.textContent = o.label;
+      b.addEventListener("click", function(){ pick(o); });
+      optsEl.appendChild(b);
+    });
+    nextBtn.textContent = (idx === CASES.length - 1) ? "شوف النتيجة →" : "الحالة اللي بعدها →";
+  }
+
+  function pick(o){
+    optsEl.innerHTML = "";
+    answered++;
+    if (o.ok) score++;
+    scoreEl.textContent = score;
+    vTitle.textContent = o.ok ? "قرار صح ✔" : "قرار محتاج مراجعة ✘";
+    vWhy.textContent = o.why;
+    vPath.innerHTML = "<b>مسار الإبلاغ:</b> " + CASES[idx].path;
+    verdict.className = "verdict show " + (o.ok ? "ok" : (o.label.indexOf("تصعيد") > -1 ? "mid" : "bad"));
+    verdict.scrollIntoView({behavior:"smooth", block:"nearest"});
+  }
+
+  nextBtn.addEventListener("click", function(){
+    if (idx === CASES.length - 1){ finish(); return; }
+    idx++;
+    render();
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+
+  function finish(){
+    document.getElementById("card").style.display = "none";
+    finalEl.classList.add("show");
+    var pct = Math.round(score / CASES.length * 100);
+    finalTitle.textContent = "النتيجة: " + score + " من " + CASES.length + " (" + pct + "%)";
+    finalText.textContent = pct === 100
+      ? "كل الحالات اتصنّفت صح. القاعدة اللي بتجمعهم: الأثر على الشخص هو المعيار، والتكرار والسلطة بيزوّدوا الجسامة."
+      : "راجع الحالات اللي اتصنّفت غلط. الفرق العملي بين «غير مقبول» و«يحتاج تصعيد» هو التكرار، واستغلال السلطة، والانتقام.";
+  }
+
+  document.getElementById("restart").addEventListener("click", function(){
+    idx = 0; score = 0; answered = 0;
+    scoreEl.textContent = "0";
+    finalEl.classList.remove("show");
+    document.getElementById("card").style.display = "";
+    render();
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
